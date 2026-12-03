@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#3d7dd8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="360" fill="#ffffff"/>
+
+  <!-- 阶段 1：顶点 UV 属性 -->
+  <text x="30" y="40" font-size="16" font-weight="bold" fill="#222">① 顶点 UV 属性（geometry attribute: uv）</text>
+  <!-- 立方体 -->
+  <polygon points="90,140 190,140 160,110 60,110" fill="#e8eef7" stroke="#333"/>
+  <polygon points="190,140 190,240 160,210 160,110" fill="#d5e0ee" stroke="#333"/>
+  <rect x="90" y="140" width="100" height="100" fill="#f4f7fb" stroke="#333"/>
+  <!-- 角点与 UV -->
+  <circle cx="90" cy="240" r="6" fill="#ff2222"/>
+  <text x="30" y="262" font-size="12" fill="#333">(u,v)=(0,0)</text>
+  <circle cx="190" cy="240" r="5" fill="#666"/>
+  <text x="196" y="262" font-size="12" fill="#333">(1,0)</text>
+  <circle cx="190" cy="140" r="5" fill="#666"/>
+  <text x="196" y="136" font-size="12" fill="#333">(1,1)</text>
+  <rect x="84" y="134" width="12" height="12" fill="#22ff66" stroke="#333"/>
+  <text x="20" y="136" font-size="12" fill="#333">(0,1)</text>
+  <text x="30" y="300" font-size="12" fill="#555">每个顶点携带 uv 属性；光栅化时在三角形内</text>
+  <text x="30" y="320" font-size="12" fill="#555">对 uv 做重心坐标插值，传给片元着色器。</text>
+
+  <line x1="300" y1="190" x2="360" y2="190" stroke="#3d7dd8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 阶段 2：片元插值坐标 -->
+  <text x="390" y="40" font-size="16" font-weight="bold" fill="#222">② 片元纹理坐标 vUv（varying 插值）</text>
+  <rect x="430" y="120" width="110" height="110" fill="#fafafa" stroke="#333"/>
+  <g stroke="#ccc" stroke-width="1">
+    <line x1="457.5" y1="120" x2="457.5" y2="230"/><line x1="485" y1="120" x2="485" y2="230"/><line x1="512.5" y1="120" x2="512.5" y2="230"/>
+    <line x1="430" y1="147.5" x2="540" y2="147.5"/><line x1="430" y1="175" x2="540" y2="175"/><line x1="430" y1="202.5" x2="540" y2="202.5"/>
+  </g>
+  <circle cx="505" cy="155" r="6" fill="#e07a5f" stroke="#333"/>
+  <text x="552" y="158" font-size="12" fill="#333">片元 p，vUv=(0.68,0.62)</text>
+  <text x="390" y="300" font-size="12" fill="#555">片元着色器中的 varying vUv 已被插值到</text>
+  <text x="390" y="320" font-size="12" fill="#555">当前片元位置，取值范围 [0,1]²。</text>
+
+  <line x1="650" y1="190" x2="710" y2="190" stroke="#3d7dd8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 阶段 3：采样与片元颜色 -->
+  <text x="740" y="40" font-size="16" font-weight="bold" fill="#222">③ 纹理采样 → 片元颜色</text>
+  <g>
+    <rect x="740" y="120" width="34" height="34" fill="#3d7dd8"/><rect x="774" y="120" width="34" height="34" fill="#e07a5f"/>
+    <rect x="808" y="120" width="34" height="34" fill="#81b29a"/><rect x="842" y="120" width="34" height="34" fill="#f2cc8f"/>
+    <rect x="740" y="154" width="34" height="34" fill="#6d597a"/><rect x="774" y="154" width="34" height="34" fill="#457b9d"/>
+    <rect x="808" y="154" width="34" height="34" fill="#e56b6f"/><rect x="842" y="154" width="34" height="34" fill="#577590"/>
+    <rect x="740" y="188" width="34" height="34" fill="#e07a5f"/><rect x="774" y="188" width="34" height="34" fill="#81b29a"/>
+    <rect x="808" y="188" width="34" height="34" fill="#3d7dd8"/><rect x="842" y="188" width="34" height="34" fill="#f2cc8f"/>
+    <circle cx="819" cy="166" r="9" fill="none" stroke="#ffd166" stroke-width="3"/>
+  </g>
+  <line x1="890" y1="175" x2="950" y2="175" stroke="#3d7dd8" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="960" y="148" width="56" height="56" fill="#81b29a" stroke="#333"/>
+  <text x="1030" y="160" font-size="12" fill="#333">texColor = texture2D(uMap, vUv).rgb</text>
+  <text x="1030" y="182" font-size="12" fill="#333">baseColor = uDiffuseColor × texColor</text>
+  <text x="1030" y="204" font-size="12" fill="#333">输出 = 环境 + baseColor·漫反射 + 镜面</text>
+  <text x="740" y="300" font-size="12" fill="#555">按 vUv 采样位图得到纹素颜色，与漫反射颜色相乘后，</text>
+  <text x="740" y="320" font-size="12" fill="#555">再进入 Phong 光照计算，最终写入 gl_FragColor。</text>
+</svg>
